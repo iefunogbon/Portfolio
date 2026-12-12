@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Idowu Efunogbon's Data Analyst portfolio: business intelligence, data analysis, SQL, Power BI, Excel, Tableau and reporting projects.">
+  <meta name="theme-color" content="#101d2b">
+  <title>Idowu Susan Efunogbon | Data Analyst Portfolio</title>
+
+  <style>
+    :root {
+      --navy: #101d2b;
+      --navy-2: #17283a;
+      --ink: #172433;
+      --muted: #617184;
+      --teal: #20a6a6;
+      --teal-dark: #087f86;
+      --pale: #eaf6f5;
+      --paper: #f6f8fb;
+      --white: #fff;
+      --line: #e2e8ef;
+      --shadow: 0 18px 48px rgba(16,29,43,.09);
+      --radius: 18px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(16,29,43,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+
+    .brand span { color: #55d1c8; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    nav a {
+      color: #d4dee8;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    nav a:hover { color: #66ddd2; }
+
+    .nav-cta {
+      padding: 10px 17px;
+      border: 1px solid rgba(102,221,210,.65);
+      border-radius: 999px;
+      color: #8be7df;
+    }
+
+    .hero {
+      color: white;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(32,166,166,.24), transparent 30%),
+        linear-gradient(135deg, #101d2b 0%, #172c40 62%, #123c49 100%);
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      right: -160px;
+      top: -210px;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.02);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 70px;
+      padding-top: 72px;
+      padding-bottom: 82px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: #75ded5;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: .76rem;
+      font-weight: 800;
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(2.7rem, 6vw, 5.25rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: #63d6cc; }
+
+    .hero-lead {
+      max-width: 680px;
+      margin: 25px 0 0;
+      color: #d0dce6;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      padding: 13px 21px;
+      text-decoration: none;
+      font-weight: 750;
+      font-size: .93rem;
+      transition: transform .2s, background .2s, border .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: #5ed5cb;
+      color: #102331;
+    }
+
+    .btn-primary:hover { background: #8ce7df; }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+    }
+
+    .btn-outline:hover { border-color: #75ded5; }
+
+    .profile-card {
+      justify-self: end;
+      width: min(100%, 310px);
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 25px;
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 25px 70px rgba(0,0,0,.2);
+      transform: rotate(2deg);
+    }
+
+    .profile-card img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 17px;
+      background: #243b4e;
+    }
+
+    .profile-caption { padding: 15px 8px 8px; }
+
+    .profile-caption strong {
+      display: block;
+      color: white;
+      font-size: 1.04rem;
+    }
+
+    .profile-caption span {
+      color: #b9cbd7;
+      font-size: .86rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 28px;
+    }
+
+    .hero-tags span {
+      border: 1px solid rgba(255,255,255,.17);
+      color: #dce9ef;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .78rem;
+    }
+
+    section { padding: 96px 0; }
+
+    .section-kicker {
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 800;
+      font-size: .75rem;
+      margin: 0 0 9px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+      margin: 0;
+      color: var(--navy);
+    }
+
+    .section-intro {
+      max-width: 760px;
+      color: var(--muted);
+      margin: 18px 0 0;
+      font-size: 1.04rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: start;
+      margin-top: 42px;
+    }
+
+    .about-copy p {
+      color: #536477;
+      margin: 0 0 17px;
+    }
+
+    .about-note {
+      background: var(--pale);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid #d7eeeb;
+    }
+
+    .about-note h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 1.15rem;
+    }
+
+    .about-note p {
+      margin: 0;
+      color: #48616c;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--teal-dark);
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .skills-section,
+    .projects-section {
+      background: var(--paper);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .skill-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 24px rgba(16,29,43,.035);
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--pale);
+      color: var(--teal-dark);
+      font-weight: 900;
+      font-size: .95rem;
+      margin-bottom: 18px;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 9px;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .skill-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .capability {
+      padding: 23px;
+      border-left: 3px solid var(--teal);
+      background: #fbfcfd;
+    }
+
+    .capability h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .capability p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 24px;
+      margin-top: 42px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .22s, box-shadow .22s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 55px rgba(16,29,43,.13);
+    }
+
+    .project-image {
+      height: 235px;
+      background: #dfe8ed;
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.035);
+    }
+
+    .project-body {
+      padding: 25px 27px 27px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-type {
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .7rem;
+      font-weight: 850;
+      margin: 0 0 8px;
+    }
+
+    .project-body h3 {
+      color: var(--navy);
+      margin: 0 0 11px;
+      font-size: 1.28rem;
+      line-height: 1.3;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      margin: 0 0 17px;
+      font-size: .93rem;
+    }
+
+    .project-tools {
+      color: #526b78;
+      font-size: .79rem;
+      font-weight: 750;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 19px;
+      color: var(--teal-dark);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: .9rem;
+    }
+
+    .project-link:hover { color: var(--navy); }
+
+    .experience-card {
+      margin-top: 42px;
+      max-width: 900px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .experience-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+
+    .experience-top h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.3rem;
+    }
+
+    .experience-top p {
+      margin: 5px 0 0;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .experience-date {
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    .experience-card > p {
+      color: var(--muted);
+      margin: 22px 0 12px;
+    }
+
+    .experience-card ul {
+      padding-left: 21px;
+      margin: 0;
+      color: #536477;
+    }
+
+    .experience-card li { padding: 4px 0; }
+
+    .contact-section {
+      background: linear-gradient(135deg, #101d2b, #17394a);
+      color: white;
+    }
+
+    .contact-section .section-kicker { color: #72ded4; }
+    .contact-section .section-title { color: white; }
+    .contact-section .section-intro { color: #c7d6df; }
+
+    .contact-panel {
+      margin-top: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .contact-email {
+      color: #8be7df;
+      font-weight: 750;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    .contact-socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .contact-socials a {
+      color: white;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    .contact-socials a:hover {
+      border-color: #75ded5;
+      color: #75ded5;
+    }
+
+    footer {
+      background: #0b1520;
+      color: #9fb0bd;
+      padding: 24px 0;
+      font-size: .82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .social-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 100;
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-float a {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      text-decoration: none;
+      font-size: .78rem;
+      font-weight: 850;
+      box-shadow: 0 7px 22px rgba(0,0,0,.2);
+      border: 1px solid rgba(255,255,255,.15);
+      transition: transform .2s, background .2s;
+    }
+
+    .social-float a:hover {
+      background: var(--teal-dark);
+      transform: translateY(-3px);
+    }
+
+    .social-float .mail { font-size: 1rem; }
+
+    @media (max-width: 850px) {
+      .hero-grid {
+        grid-template-columns: 1fr .55fr;
+        gap: 28px;
+        min-height: 560px;
+      }
+
+      .skill-grid,
+      .capability-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      nav { gap: 15px; }
+      nav a { font-size: .82rem; }
+    }
+
+    @media (max-width: 650px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav-wrap { min-height: 66px; }
+      nav { overflow-x: auto; gap: 17px; padding: 13px 0; }
+      nav a { white-space: nowrap; }
+      .brand { font-size: .95rem; }
+      .nav-cta { display: none; }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+        padding-bottom: 65px;
+      }
+
+      .profile-card { display: none; }
+      section { padding: 70px 0; }
+
+      .about-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .skill-grid,
+      .capability-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats { grid-template-columns: repeat(3,1fr); }
+      .stat { padding: 13px 10px; }
+      .stat strong { font-size: 1.2rem; }
+      .stat span { font-size: .7rem; }
+      .project-image { height: 205px; }
+      .experience-card { padding: 23px; }
+      .social-float { right: 13px; bottom: 13px; gap: 7px; }
+      .social-float a { width: 41px; height: 41px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">IDOWU SUSAN EFUNOGBON</a>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a class="nav-cta" href="#contact">Let's connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Data Analyst · Business Intelligence · Reporting</p>
+
+          <h1>Turning business data into <span>clear decisions.</span></h1>
+
+          <p class="hero-lead">
+            I’m Idowu Susan Efunogbon, an analytical professional who enjoys exploring data,
+            building meaningful reports and translating business questions into practical insights.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore my projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="https://drive.google.com/file/d/1PASIGk0RefERCPr99DdknfqcwWo6c0eA/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View resume ↗</a>
+          </div>
+
+          <div class="hero-tags" aria-label="Core tools">
+            <span>Power BI</span>
+            <span>SQL</span>
+            <span>Excel</span>
+            <span>Power Query</span>
+            <span>Tableau</span>
+            <span>Python & R</span>
+          </div>
+        </div>
+
+        <div class="profile-card">
+		<span class="image avatar"><img src="images/Idowu Efunogbon.jpg" alt="" /></span>
+      
+          <div class="profile-caption">
+            <strong>Idowu Susan Efunogbon</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <p class="section-kicker">A little about me</p>
+        <h2 class="section-title">Analysis grounded in real business needs.</h2>
+
+        <p class="section-intro">
+          I am an analytical professional with experience in data analysis, reporting and business operations. I enjoy exploring data, identifying trends and uncovering insights to solve business challenges and support informed decisions.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+             Skilled in SQL, Power BI, Power Query and Excel, I transform data into meaningful reports and dashboards that help organizations understand performance and achieve their goals.
+            </p>
+
+                   </div>
+
+          <aside>
+            <div class="about-note">
+              <h3>How I approach analytics</h3>
+              <p>
+                Start with the business question. Understand the data. Check its quality. Explore what it reveals.
+                Then communicate the findings clearly, with the context decision-makers need.
+              </p>
+            </div>
+
+            
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <p class="section-kicker">Tools & capabilities</p>
+        <h2 class="section-title">My technical toolkit.</h2>
+        <p class="section-intro">
+          Tools I have used across data analysis, business intelligence, reporting and visualization.
+        </p>
+
+        <div class="skill-grid">
+          <article class="skill-card">
+            <div class="skill-icon">SQL</div>
+            <h3>Data querying & exploration</h3>
+            <p>Microsoft SQL Server, SQL queries, data extraction and exploratory analysis.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">BI</div>
+            <h3>Business intelligence</h3>
+            <p>Power BI, Tableau and IBM Cognos Analytics for dashboards and visual reporting.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">PQ</div>
+            <h3>Data transformation</h3>
+            <p>Power Query, data cleaning, transformation, validation and preparation for analysis.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">XLS</div>
+            <h3>Spreadsheet analysis</h3>
+            <p>Microsoft Excel, analytical reporting, data review and presentation of findings.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">Py</div>
+            <h3>Programming & analysis</h3>
+            <p>Python and R for data exploration, analysis and visualization projects.</p>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-icon">ERP</div>
+            <h3>Business systems</h3>
+            <p>Infor Visual ERP, ODBC data connections, SharePoint and Microsoft Office.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <p class="section-kicker">What I bring</p>
+        <h2 class="section-title">From raw data to useful insight.</h2>
+
+        <div class="capability-grid">
+          <article class="capability">
+            <h3>Explore & query</h3>
+            <p>Use SQL and analytical tools to retrieve information and investigate business questions.</p>
+          </article>
+
+          <article class="capability">
+            <h3>Clean & validate</h3>
+            <p>Review datasets, investigate missing values and duplicates, and check data consistency.</p>
+          </article>
+
+          <article class="capability">
+            <h3>Analyze performance</h3>
+            <p>Examine trends, compare results and monitor KPIs across business functions.</p>
+          </article>
+
+          <article class="capability">
+            <h3>Build dashboards</h3>
+            <p>Develop interactive dashboards and recurring reports that make performance easier to understand.</p>
+          </article>
+
+          <article class="capability">
+            <h3>Communicate findings</h3>
+            <p>Present analytical results clearly to support discussion and informed decisions.</p>
+          </article>
+
+          <article class="capability">
+            <h3>Work with stakeholders</h3>
+            <p>Collaborate with business teams to understand reporting needs and deliver relevant information.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+      <div class="container">
+        <p class="section-kicker">Selected work</p>
+        <h2 class="section-title">Data analytics projects.</h2>
+
+        <p class="section-intro">
+          A selection of projects demonstrating data exploration, analysis, dashboard development and business reporting.
+          Select a project to view the work.
+        </p>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <a class="project-image" href="https://github.com/iefunogbon/Google-Data-Analytics/blob/main/GOOGLE-DATA-ANALYSIS-CASE-STUDY.md" target="_blank" rel="noopener noreferrer">
+              <img src="images/R_Programming.jpg" alt="R programming project preview">
+            </a>
+
+            <div class="project-body">
+              <p class="project-type">R programming · Case study</p>
+              <h3>Bellabeat Wellness Technology</h3>
+              <p>
+                Conducted exploratory data analysis to examine smart-device usage patterns and identify trends in user activity.
+                Cleaned, transformed and analyzed the dataset, created visualizations and presented findings to support business recommendations.
+              </p>
+              <div class="project-tools">R · Data cleaning · Exploratory data analysis · Visualization</div>
+              <a class="project-link" href="https://github.com/iefunogbon/Google-Data-Analytics/blob/main/GOOGLE-DATA-ANALYSIS-CASE-STUDY.md" target="_blank" rel="noopener noreferrer">View case study <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image" href="https://1drv.ms/x/s!AjVn7kGl6CJkiUJk6U5qH-jGue3R?e=yK1SOa" target="_blank" rel="noopener noreferrer">
+              <img src="images/Excel.jpg" alt="Excel bike sales analysis project preview">
+            </a>
+
+            <div class="project-body">
+              <p class="project-type">Microsoft Excel · Sales analysis</p>
+              <h3>Bike Sales Analysis</h3>
+              <p>
+                Performed descriptive analysis of a bike sales dataset, examined sales trends and customer purchasing patterns,
+                and presented key findings through visualizations and a PowerPoint presentation.
+              </p>
+              <div class="project-tools">Excel · Descriptive analysis · Charts · PowerPoint</div>
+              <a class="project-link" href="https://1drv.ms/x/s!AjVn7kGl6CJkiUJk6U5qH-jGue3R?e=yK1SOa" target="_blank" rel="noopener noreferrer">View Excel project <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image" href="https://github.com/iefunogbon/Portfolio/blob/main/telecomcodenew.sql" target="_blank" rel="noopener noreferrer">
+              <img src="images/sql2.jpg" alt="SQL customer churn project preview">
+            </a>
+
+            <div class="project-body">
+              <p class="project-type">SQL · Data exploration</p>
+              <h3>Telecommunications Customer Churn</h3>
+              <p>
+                Used Microsoft SQL Server to explore a telecommunications customer churn dataset, examine customer information,
+                investigate churn patterns and identify factors associated with customer retention.
+              </p>
+              <div class="project-tools">SQL Server · SQL queries · Data exploration</div>
+              <a class="project-link" href="https://github.com/iefunogbon/Portfolio/blob/main/telecomcodenew.sql" target="_blank" rel="noopener noreferrer">View SQL project <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            
+              <img src="images/Power BI.png" alt="Power BI dashboard project preview">
+            </a>
+
+            <div class="project-body">
+              <p class="project-type">Power BI · Dashboard development</p>
+              <h3>Customer Churn Dashboard</h3>
+              <p>
+                Analyzed the telecommunications customer churn dataset in Power BI and developed interactive dashboards
+                to present key performance indicators, business trends and findings that support informed decision-making.
+              </p>
+              <div class="project-tools">Power BI · Data visualization · Dashboards</div>
+              <a class="project-link" href="https://app.powerbi.com/reportEmbed?reportId=26615858-0e67-4084-b942-956a852dcfe6&autoAuth=true&ctid=c16a6667-3649-4513-9bf2-986bb3f4c725" target="_blank" rel="noopener noreferrer">View Power BI dashboard↗</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <a class="project-image" href="https://public.tableau.com/app/profile/idowu.efunogbon" target="_blank" rel="noopener noreferrer">
+              <img src="images/tableau.png" alt="Tableau dashboard project preview">
+            </a>
+
+            <div class="project-body">
+              <p class="project-type">Tableau · Data visualization</p>
+              <h3>Tableau Dashboard Projects</h3>
+              <p>
+                Created interactive Tableau dashboards to explore datasets, identify trends and communicate findings
+                through clear and effective data visualization.
+              </p>
+              <div class="project-tools">Tableau · Dashboard development · Visualization</div>
+              <a class="project-link" href="https://public.tableau.com/app/profile/idowu.efunogbon" target="_blank" rel="noopener noreferrer">View Tableau portfolio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <p class="section-kicker">Professional background</p>
+        <h2 class="section-title">Experience in business reporting and analysis.</h2>
+        <p class="section-intro">
+          Professional experience applying data analysis to financial, sales and operational reporting.
+        </p>
+
+        <article class="experience-card">
+          <div class="experience-top">
+            <div>
+              <h3>Data Financial Analyst</h3>
+              <p>Southmedic Inc. · Barrie, Ontario</p>
+            </div>
+            <span class="experience-date">March 2023 – September 2026</span>
+          </div>
+
+          <p>
+            Analyzed financial, sales and operational data to support business reporting and performance monitoring
+            in a manufacturing environment.
+          </p>
+
+          <ul>
+            <li>Developed more than 10 Power BI dashboards and prepared Excel and PowerPoint reports shared through SharePoint.</li>
+            <li>Extracted data from Infor Visual ERP using SQL and ODBC connections, then transformed data using Power Query.</li>
+            <li>Prepared daily, weekly and monthly reporting on sales, revenue, pricing, costs, budgets and labour expenses.</li>
+            <li>Supported budget-versus-actual reporting for headcount and labour costs in collaboration with Finance and HR.</li>
+            <li>Investigated missing values, duplicate records and product-code discrepancies in extracted data to improve reporting accuracy.</li>
+            <li>Worked with Finance, Sales, HR and Operations to provide reporting and performance information.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <p class="section-kicker">Get in touch</p>
+        <h2 class="section-title">Let's connect.</h2>
+
+        <p class="section-intro">
+          I’m interested in opportunities in data analytics, business intelligence and reporting.
+          If you would like to discuss my work or connect professionally, I’d be pleased to hear from you.
+        </p>
+
+        <div class="contact-panel">
+          <a class="contact-email" href="mailto:iefunogbon@gmail.com">iefunogbon@gmail.com</a>
+
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/idowu-efunogbon-7154417b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/iefunogbon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://public.tableau.com/app/profile/idowu.efunogbon" target="_blank" rel="noopener noreferrer">Tableau ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Idowu Efunogbon. All rights reserved.</span>
+      <span>Designed for data, clarity and impact.</span>
+    </div>
+  </footer>
+
+  <!-- Persistent social links at the bottom-right -->
+  <div class="social-float" aria-label="Social links">
+    <a href="https://www.linkedin.com/in/idowu-efunogbon-7154417b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+    <a href="https://github.com/iefunogbon" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">GH</a>
+    <a class="mail" href="mailto:iefunogbon@gmail.com" aria-label="Email" title="Email">✉</a>
+  </div>
+</body>
+</html>
